@@ -14,8 +14,17 @@ export default function Typewriter({ phrases }: { phrases: string[] }) {
 
     const tick = () => {
       const full = phrases[idx];
-      if (!deleting && len === full.length) { deleting = true; timer = setTimeout(tick, 1600); return; }
-      if (deleting && len === 0) { deleting = false; idx = (idx + 1) % phrases.length; timer = setTimeout(tick, 250); return; }
+      if (!deleting && len === full.length) {
+        deleting = true;
+        timer = setTimeout(tick, 1600);
+        return;
+      }
+      if (deleting && len === 0) {
+        deleting = false;
+        idx = (idx + 1) % phrases.length;
+        timer = setTimeout(tick, 250);
+        return;
+      }
       len += deleting ? -1 : 1;
       setText(phrases[idx].slice(0, len));
       timer = setTimeout(tick, deleting ? 35 : 75);
@@ -28,7 +37,9 @@ export default function Typewriter({ phrases }: { phrases: string[] }) {
   return (
     <>
       <span aria-hidden="true">{text}</span>
-      <span aria-hidden="true" className="animate-pulse">|</span>
+      <span aria-hidden="true" className="animate-pulse">
+        |
+      </span>
       <span className="sr-only">{phrases.join(", ")}</span>
     </>
   );
